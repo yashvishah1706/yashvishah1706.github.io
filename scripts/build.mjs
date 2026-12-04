@@ -277,8 +277,8 @@ nav ul a{text-decoration:none;color:var(--soft);padding:8px 12px;border-radius:1
 .status{display:inline-flex;align-items:center;gap:10px;font:600 13px var(--sans);color:var(--soft);border:1px solid var(--line);background:rgba(6,6,11,.6);backdrop-filter:blur(8px);border-radius:99px;padding:7px 14px}
 .status i{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.18),0 0 14px #34d399;animation:pulse 2s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(52,211,153,0),0 0 14px #34d399}}
-.name{font:900 clamp(54px,10.5vw,150px)/.9 var(--display);letter-spacing:-.02em;margin:26px 0 18px;transform:translateZ(60px)}
-.name .w{position:relative;display:block}
+.name{font:900 clamp(48px,8.6vw,150px)/.9 var(--display);letter-spacing:-.02em;margin:26px 0 18px;transform:translateZ(60px)}
+.name .w{position:relative;display:block;width:max-content;max-width:100%}
 .name .front{position:relative;z-index:1;display:block;background:linear-gradient(180deg,#fff 30%,#cfc9f0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .name .w.two .front{background:var(--grad);-webkit-background-clip:text;background-clip:text;background-size:200% 100%;animation:sheen 8s linear infinite}
 @keyframes sheen{to{background-position:200% 0}}
