@@ -1,0 +1,182 @@
+[
+  {
+    "id": "payments-ledger",
+    "title": "Payments Ledger",
+    "tagline": "Double-entry payments ledger with idempotent retries and reliable webhooks",
+    "categories": ["Distributed Systems", "Backend"],
+    "stack": ["Go", "net/http", "HMAC webhooks", "Outbox pattern"],
+    "repo": "payments-ledger",
+    "simulated": true,
+    "featured": true,
+    "highlights": [
+      { "metric": "0", "text": "duplicate payments across 49,881 concurrent retry attempts (control run without idempotency: 29,881 duplicates)" },
+      { "metric": "2,000/2,000", "text": "webhooks delivered under 30% injected network failure, 1.43 attempts per event" },
+      { "metric": "10/10", "text": "planted bugs caught by a 32-test suite; race-detector clean, 100% ledger coverage" }
+    ]
+  },
+  {
+    "id": "dev-agent-platform",
+    "title": "Dev Agent Platform",
+    "tagline": "Multi-agent orchestration with LangGraph, MCP tools and live step streaming",
+    "categories": ["AI/ML", "Distributed Systems"],
+    "stack": ["Python", "LangGraph", "MCP", "Redis", "PostgreSQL", "FastAPI"],
+    "repo": "dev-agent-platform",
+    "simulated": true,
+    "featured": true,
+    "highlights": [
+      { "metric": "98.0%", "text": "of 150 workflows completed with 38% of steps failing on purpose; 107 recovered automatically" },
+      { "metric": "52", "text": "concurrent sessions streamed over authenticated WebSockets to a live dashboard" },
+      { "metric": "99%", "text": "test coverage across 49 tests; 10/10 planted bugs caught" }
+    ]
+  },
+  {
+    "id": "ordermesh",
+    "title": "OrderMesh",
+    "tagline": "Event-driven commerce platform with outbox publishing and a resilient API gateway",
+    "categories": ["Distributed Systems", "Backend"],
+    "stack": ["Java", "Spring Boot", "Kafka", "PostgreSQL", "Redis", "Kubernetes"],
+    "repo": "ordermesh",
+    "simulated": true,
+    "featured": true,
+    "highlights": [
+      { "metric": "4.3×", "text": "throughput across 6 event-driven workflows processing 100,000 transactions at 99.9% reliability" },
+      { "metric": "777 req/s", "text": "through a rate-limited, HMAC-signed gateway at 1.03ms per request, blocking 100% of invalid tokens" },
+      { "metric": "100%", "text": "recall and precision flagging 120 anomalous accounts among 2,000,000 transactions" }
+    ]
+  },
+  {
+    "id": "ai-observability",
+    "title": "AI Observability & Evaluation Platform",
+    "tagline": "Evaluation gates, safety tests and SLO burn-rate alerting for LLM workflows",
+    "categories": ["AI/ML", "Backend"],
+    "stack": ["Python", "FastAPI", "OpenTelemetry", "LangGraph", "PostgreSQL"],
+    "repo": "ai-observability-platform",
+    "simulated": true,
+    "featured": true,
+    "highlights": [
+      { "metric": "92%", "text": "agreement with human reviewers across 720 evaluation runs and 8 metrics per run" },
+      { "metric": "60", "text": "safety test cases covering prompt injection, unsafe tool use, hallucination and policy" },
+      { "metric": "93/93", "text": "simulated incidents caught by burn-rate alerts with 0 false pages over 10 months" }
+    ]
+  },
+  {
+    "id": "market-engine",
+    "title": "Market Engine",
+    "tagline": "Low-latency market data engine on lock-free ring buffers",
+    "categories": ["Systems"],
+    "stack": ["C++20", "Lock-free SPSC", "UDP/TCP sockets"],
+    "repo": "market-engine",
+    "simulated": true,
+    "featured": true,
+    "highlights": [
+      { "metric": "1.59M", "text": "messages per second unpaced; 1.39M with a 2-replica disk log" },
+      { "metric": "100%", "text": "of 30,268 corrupted and 29,954 duplicate messages detected" },
+      { "metric": "2.3s", "text": "to replay 5.94M messages from the log" }
+    ]
+  },
+  {
+    "id": "openclaw",
+    "title": "OpenClaw",
+    "tagline": "Agentic study assistant with persistent per-user memory and layered safety",
+    "categories": ["AI/ML", "Backend"],
+    "stack": ["Python", "LangGraph", "FastAPI", "Claude API", "SQLite", "spaCy"],
+    "repo": "openclaw",
+    "simulated": false,
+    "featured": true,
+    "highlights": [
+      { "metric": "~16", "text": "real users across ~45 sessions and ~380 requests, with isolated memory per user" },
+      { "metric": "5", "text": "specialized agents: orchestrator, memory, guardrail, research and response" },
+      { "metric": "7", "text": "policy categories audited by a regex pre-filter plus an LLM intent classifier" }
+    ]
+  },
+  {
+    "id": "multi-agent-code-analysis",
+    "title": "Multi-Agent Code Analysis Platform",
+    "tagline": "Fault-tolerant worker pool that analyzes repositories and scrubs secrets",
+    "categories": ["AI/ML", "Distributed Systems"],
+    "stack": ["Python", "asyncio", "FastAPI", "PostgreSQL", "OpenTelemetry", "React"],
+    "repo": "multi-agent-code-analysis",
+    "simulated": true,
+    "featured": false,
+    "highlights": [
+      { "metric": "88.5%", "text": "of faulted jobs recovered automatically by a heartbeat supervisor" },
+      { "metric": "32", "text": "repositories in 4 languages run through a 4-stage agent pipeline" },
+      { "metric": "99%", "text": "backend test coverage; 10/10 mutations caught" }
+    ]
+  },
+  {
+    "id": "ml-serving",
+    "title": "ML Serving",
+    "tagline": "Model serving with canary releases and pre-traffic model validation",
+    "categories": ["AI/ML", "Cloud"],
+    "stack": ["Python", "PyTorch", "ONNX", "OpenTelemetry", "Kubernetes"],
+    "repo": "ml-serving",
+    "simulated": true,
+    "featured": false,
+    "highlights": [
+      { "metric": "6.4% → 0.7%", "text": "error rate after adding canary gates" },
+      { "metric": "380 → 168ms", "text": "P99 latency" },
+      { "metric": "6/6", "text": "bad models rejected before taking traffic; rollback in 2 to 6s" }
+    ]
+  },
+  {
+    "id": "adslake",
+    "title": "AdsLake",
+    "tagline": "Ad analytics lakehouse with a Rust validator and A/B testing",
+    "categories": ["Data"],
+    "stack": ["Python", "Rust", "Spark", "Iceberg", "DuckDB"],
+    "repo": "adslake",
+    "simulated": true,
+    "featured": false,
+    "highlights": [
+      { "metric": "2.95M", "text": "rows across 30 partitions processed in 21s" },
+      { "metric": "4.4×", "text": "faster validation in Rust than Python, at 1.26M rows/s" },
+      { "metric": "5.6%", "text": "A/A false-positive rate over 1,000 runs, confirming the test is calibrated" }
+    ]
+  },
+  {
+    "id": "cloudpipe",
+    "title": "CloudPipe",
+    "tagline": "gRPC document pipeline on S3, Lambda, SQS, Step Functions and DynamoDB (emulated)",
+    "categories": ["Cloud", "Backend"],
+    "stack": ["Python", "gRPC", "boto3", "Step Functions", "DynamoDB"],
+    "repo": "cloudpipe",
+    "simulated": true,
+    "featured": false,
+    "highlights": [
+      { "metric": "500/500", "text": "documents completed under 32 concurrent clients" },
+      { "metric": "1 winner", "text": "in a 12-thread race, enforced by DynamoDB conditional writes" },
+      { "metric": "28", "text": "tests across unit, worker and streaming gRPC end-to-end paths" }
+    ]
+  },
+  {
+    "id": "edgevision",
+    "title": "EdgeVision",
+    "tagline": "Real-time on-device object detection in C++",
+    "categories": ["AI/ML", "Systems"],
+    "stack": ["C++", "OpenCV", "ONNX Runtime"],
+    "repo": "edgevision",
+    "simulated": false,
+    "featured": false,
+    "highlights": [
+      { "metric": "30 FPS", "text": "real-time detection on CPU" },
+      { "metric": "<35ms", "text": "measured inference latency per frame" },
+      { "metric": "Multi-model", "text": "benchmark harness comparing throughput, memory and detection consistency" }
+    ]
+  },
+  {
+    "id": "field-capture",
+    "title": "Field Capture",
+    "tagline": "Turborepo monorepo for a field-ops mobile app with shared validation",
+    "categories": ["Full-stack"],
+    "stack": ["TypeScript", "React Native", "Express", "PostgreSQL", "Zod", "Turborepo"],
+    "repo": "field-capture",
+    "simulated": false,
+    "featured": false,
+    "highlights": [
+      { "metric": "68/68", "text": "tests passing across 4 packages" },
+      { "metric": "1 schema", "text": "shared by API and mobile client so validation cannot drift" },
+      { "metric": "CI + IaC", "text": "GitHub Actions pipeline and OpenTofu config, verified idempotent" }
+    ]
+  }
+]

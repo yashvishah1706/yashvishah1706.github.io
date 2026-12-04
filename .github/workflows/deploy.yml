@@ -1,0 +1,60 @@
+name: Build and deploy portfolio
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 10 * * *"   # daily refresh of GitHub data (10:17 UTC)
+  workflow_dispatch: {}      # "Run workflow" button in the Actions tab
+  repository_dispatch:
+    types: [refresh]         # other repos can ping this to rebuild instantly
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Sync GitHub repos
+        run: node scripts/fetch_github.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build site
+        run: node scripts/build.mjs
+      - name: Quality checks
+        run: node scripts/check.mjs
+      - name: Commit refreshed GitHub snapshot
+        if: github.event_name != 'pull_request'
+        run: |
+          if ! git diff --quiet data/github.json; then
+            git config user.name "portfolio-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/github.json
+            git commit -m "chore: refresh GitHub snapshot [skip ci]"
+            git push
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

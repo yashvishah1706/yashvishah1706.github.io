@@ -1,0 +1,417 @@
+{
+  "fetchedAt": "2026-11-30T15:50:57.843Z",
+  "user": {
+    "login": "yashvishah1706",
+    "publicRepos": 30,
+    "followers": 0,
+    "avatar": "https://avatars.githubusercontent.com/u/55774876?v=4"
+  },
+  "repos": [
+    {
+      "name": "allowance",
+      "url": "https://github.com/yashvishah1706/allowance",
+      "homepage": "",
+      "description": "AI agents earn their budget, and their freedom. Built for the PayPal AI Hackathon.",
+      "language": "Python",
+      "languages": {
+        "Python": 254717,
+        "HTML": 99869,
+        "Dockerfile": 811
+      },
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-11-12T17:26:03Z",
+      "createdAt": "2026-10-14T23:51:58Z"
+    },
+    {
+      "name": "chorus-twitch",
+      "url": "https://github.com/yashvishah1706/chorus-twitch",
+      "homepage": "",
+      "description": "",
+      "language": "TypeScript",
+      "languages": {
+        "TypeScript": 21103,
+        "HTML": 15673,
+        "JavaScript": 1633
+      },
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-11-02T19:20:04Z",
+      "createdAt": "2026-11-02T15:48:24Z"
+    },
+    {
+      "name": "Streamforge",
+      "url": "https://github.com/yashvishah1706/Streamforge",
+      "homepage": "",
+      "description": "",
+      "language": "TypeScript",
+      "languages": {
+        "TypeScript": 69218,
+        "Python": 32171,
+        "SCSS": 28456,
+        "Java": 19347,
+        "JavaScript": 7235,
+        "HTML": 865,
+        "Dockerfile": 303
+      },
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-10-21T18:38:03Z",
+      "createdAt": "2026-10-21T18:34:03Z"
+    },
+    {
+      "name": "agentforce-order-agent",
+      "url": "https://github.com/yashvishah1706/agentforce-order-agent",
+      "homepage": "",
+      "description": "",
+      "language": "Apex",
+      "languages": {
+        "Apex": 36269,
+        "Python": 29288,
+        "JavaScript": 3070,
+        "Shell": 2231,
+        "HTML": 1861
+      },
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-10-09T00:18:36Z",
+      "createdAt": "2026-10-09T00:18:18Z"
+    },
+    {
+      "name": "order-agent-shipping-service",
+      "url": "https://github.com/yashvishah1706/order-agent-shipping-service",
+      "homepage": "",
+      "description": "",
+      "language": "Python",
+      "languages": {
+        "Python": 6627
+      },
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-10-08T20:02:38Z",
+      "createdAt": "2026-10-08T20:00:53Z"
+    },
+    {
+      "name": "ordermesh",
+      "url": "https://github.com/yashvishah1706/ordermesh",
+      "homepage": "",
+      "description": "",
+      "language": "Java",
+      "languages": {
+        "Java": 59066,
+        "HTML": 30329,
+        "Python": 3694,
+        "Dockerfile": 2141,
+        "Shell": 1787
+      },
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-09-14T12:01:41Z",
+      "createdAt": "2026-09-14T09:49:40Z"
+    },
+    {
+      "name": "mars-rover-terrain-routing",
+      "url": "https://github.com/yashvishah1706/mars-rover-terrain-routing",
+      "homepage": "",
+      "description": "",
+      "language": "Jupyter Notebook",
+      "languages": {
+        "Jupyter Notebook": 5731977,
+        "HTML": 66394,
+        "Python": 28448
+      },
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-08-27T14:05:08Z",
+      "createdAt": "2026-08-27T01:34:32Z"
+    },
+    {
+      "name": "enterprise-rag",
+      "url": "https://github.com/yashvishah1706/enterprise-rag",
+      "homepage": "",
+      "description": "",
+      "language": "Python",
+      "languages": {
+        "Python": 34447,
+        "TypeScript": 16892,
+        "Dockerfile": 633,
+        "Makefile": 550,
+        "HTML": 310,
+        "JavaScript": 233,
+        "CSS": 178
+      },
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-05-25T16:31:10Z",
+      "createdAt": "2026-05-25T15:52:04Z"
+    },
+    {
+      "name": "dev_agent",
+      "url": "https://github.com/yashvishah1706/dev_agent",
+      "homepage": "",
+      "description": "Autonomous Developer Assistant Platform \u2014 AI agents that analyze any GitHub repo`    ",
+      "language": "Python",
+      "languages": {
+        "Python": 104210,
+        "TypeScript": 31231,
+        "Makefile": 1683,
+        "CSS": 1467,
+        "Dockerfile": 617,
+        "JavaScript": 526,
+        "HTML": 524
+      },
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-04-03T18:08:15Z",
+      "createdAt": "2026-03-19T22:16:16Z"
+    },
+    {
+      "name": "openclaw",
+      "url": "https://github.com/yashvishah1706/openclaw",
+      "homepage": "",
+      "description": "",
+      "language": "Python",
+      "languages": {
+        "Python": 52043,
+        "Shell": 533
+      },
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-02-24T22:51:58Z",
+      "createdAt": "2026-02-23T22:35:45Z"
+    },
+    {
+      "name": "CodeMind",
+      "url": "https://github.com/yashvishah1706/CodeMind",
+      "homepage": "",
+      "description": "",
+      "language": "",
+      "languages": {},
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-02-19T16:37:14Z",
+      "createdAt": "2026-02-19T16:37:13Z"
+    },
+    {
+      "name": "ai-code-reviewer",
+      "url": "https://github.com/yashvishah1706/ai-code-reviewer",
+      "homepage": "",
+      "description": "",
+      "language": "TypeScript",
+      "languages": {
+        "TypeScript": 7847,
+        "JavaScript": 559,
+        "CSS": 488
+      },
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-02-06T01:20:44Z",
+      "createdAt": "2026-02-04T13:17:43Z"
+    },
+    {
+      "name": "event-driven-notification-platform",
+      "url": "https://github.com/yashvishah1706/event-driven-notification-platform",
+      "homepage": "",
+      "description": "",
+      "language": "JavaScript",
+      "languages": {
+        "JavaScript": 630,
+        "Shell": 271
+      },
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2025-12-19T23:28:49Z",
+      "createdAt": "2025-12-14T21:31:02Z"
+    },
+    {
+      "name": "lms-risk-analysis",
+      "url": "https://github.com/yashvishah1706/lms-risk-analysis",
+      "homepage": "",
+      "description": "Distributed system dependency analysis pipeline for detecting single points of failure and cascading risk in large-scale microservice architectures.",
+      "language": "Jupyter Notebook",
+      "languages": {
+        "Jupyter Notebook": 38318
+      },
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2025-12-10T16:45:24Z",
+      "createdAt": "2025-12-10T14:42:06Z"
+    },
+    {
+      "name": "smartroute",
+      "url": "https://github.com/yashvishah1706/smartroute",
+      "homepage": "",
+      "description": "",
+      "language": "Python",
+      "languages": {
+        "Python": 6603701,
+        "JavaScript": 18388,
+        "PowerShell": 9033,
+        "CSS": 8008,
+        "C": 4149,
+        "Shell": 3147,
+        "HTML": 361
+      },
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2025-08-27T20:33:13Z",
+      "createdAt": "2025-08-21T16:29:48Z"
+    },
+    {
+      "name": "Kepler_Exoplanet_Analysis",
+      "url": "https://github.com/yashvishah1706/Kepler_Exoplanet_Analysis",
+      "homepage": "",
+      "description": "This project explores NASA\u2019s Kepler Space Telescope dataset to classify and analyze potential exoplanets. Using machine learning techniques, we preprocess, reduce dimensionality, and apply classification models to distinguish between confirmed exoplanets, candidates, and false positives.",
+      "language": "Jupyter Notebook",
+      "languages": {
+        "Jupyter Notebook": 5989949
+      },
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2025-08-19T00:26:14Z",
+      "createdAt": "2025-08-19T00:21:43Z"
+    },
+    {
+      "name": "CodeGenBridge",
+      "url": "https://github.com/yashvishah1706/CodeGenBridge",
+      "homepage": "",
+      "description": "CodeGenBridge is a research-grade framework that compares API-based and custom-trained code generation models using both qualitative and quantitative metrics. It fine-tunes a 350M-parameter transformer using LoRA on 5,000+ Python scripts from CodeParrot and evaluates its performance against GitHub Copilot (OpenAI Codex API).",
+      "language": "Jupyter Notebook",
+      "languages": {
+        "Jupyter Notebook": 214583,
+        "Python": 22633
+      },
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2025-07-24T20:35:33Z",
+      "createdAt": "2025-07-24T18:47:00Z"
+    },
+    {
+      "name": "Donors-Bridge-project",
+      "url": "https://github.com/yashvishah1706/Donors-Bridge-project",
+      "homepage": "",
+      "description": "",
+      "language": "HTML",
+      "languages": {
+        "HTML": 47374,
+        "PHP": 36229,
+        "CSS": 18523,
+        "Hack": 13249
+      },
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2025-01-31T01:04:28Z",
+      "createdAt": "2024-12-27T03:39:11Z"
+    },
+    {
+      "name": "Online-shopping-website",
+      "url": "https://github.com/yashvishah1706/Online-shopping-website",
+      "homepage": "",
+      "description": "",
+      "language": "HTML",
+      "languages": {
+        "HTML": 289538,
+        "PHP": 20103
+      },
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2025-01-31T01:00:57Z",
+      "createdAt": "2024-12-27T03:47:03Z"
+    },
+    {
+      "name": "Neuropulse_Playground",
+      "url": "https://github.com/yashvishah1706/Neuropulse_Playground",
+      "homepage": "",
+      "description": "",
+      "language": "Java",
+      "languages": {
+        "Java": 2668206
+      },
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2025-01-31T00:37:26Z",
+      "createdAt": "2024-10-21T20:01:44Z"
+    },
+    {
+      "name": "Medical-Application",
+      "url": "https://github.com/yashvishah1706/Medical-Application",
+      "homepage": "",
+      "description": "",
+      "language": "Jupyter Notebook",
+      "languages": {
+        "Jupyter Notebook": 833149,
+        "Java": 77861
+      },
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2025-01-31T00:21:15Z",
+      "createdAt": "2024-10-21T18:57:14Z"
+    },
+    {
+      "name": "product-recommendation-system",
+      "url": "https://github.com/yashvishah1706/product-recommendation-system",
+      "homepage": "",
+      "description": "Our project's aim is to deeply comprehend and evaluate user feedback in order to develop a strong recommendation system",
+      "language": "Jupyter Notebook",
+      "languages": {
+        "Jupyter Notebook": 1761949
+      },
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2024-12-27T02:51:31Z",
+      "createdAt": "2024-12-27T02:44:44Z"
+    },
+    {
+      "name": "Referral-Tracker",
+      "url": "https://github.com/yashvishah1706/Referral-Tracker",
+      "homepage": "",
+      "description": "",
+      "language": "",
+      "languages": {},
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2024-11-30T16:21:35Z",
+      "createdAt": "2024-11-30T15:31:35Z"
+    },
+    {
+      "name": "first-website",
+      "url": "https://github.com/yashvishah1706/first-website",
+      "homepage": "",
+      "description": "",
+      "language": "HTML",
+      "languages": {
+        "HTML": 171120,
+        "JavaScript": 133041,
+        "CSS": 40392
+      },
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2024-10-25T05:17:29Z",
+      "createdAt": "2024-10-25T05:12:58Z"
+    }
+  ]
+}

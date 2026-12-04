@@ -1,0 +1,254 @@
+{
+  "name": "Yashvi Shah",
+  "githubUser": "yashvishah1706",
+  "hideRepos": [
+    "first-website",
+    "Referral-Tracker"
+  ],
+  "ignoreLanguages": [
+    "Jupyter Notebook",
+    "HTML",
+    "CSS"
+  ],
+  "siteUrl": "https://yashvishah1706.github.io/",
+  "headline": "Software Engineer: Backend, AI/ML & Distributed Systems",
+  "location": "",
+  "status": "Open to full-time Software Engineer and AI/ML roles",
+  "pitch": "I build backend systems and AI agent platforms that keep working when things fail: idempotent payment ledgers, fault-tolerant multi-agent pipelines, and evaluation tooling that tells you when a model is wrong. Every number on this page comes from a run I measured.",
+  "email": "",
+  "links": {
+    "github": "https://github.com/yashvishah1706",
+    "linkedin": "https://www.linkedin.com/in/yashvi-shah-898587234",
+    "resume": "resume.pdf"
+  },
+  "stats": [
+    {
+      "value": "80+",
+      "label": "ML pipelines automated for 10 research teams"
+    },
+    {
+      "value": "12th",
+      "label": "of 1,343 in HackerRank Orchestrate"
+    },
+    {
+      "value": "400+",
+      "label": "LeetCode problems solved"
+    },
+    {
+      "value": "3.7",
+      "label": "MS CS GPA, Stevens Institute of Technology"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Research Assistant",
+      "org": "Stevens AIML Lab",
+      "dates": "Jan 2025 – Dec 2025",
+      "points": [
+        "Automated 80+ ML pipelines used by 10 research teams, raising throughput 40% and holding a 99% run-completion rate.",
+        "Cut manual operations work 50% and improved retrieval quality 60% across 100+ experiment iterations.",
+        "Diagnosed recurring PostgreSQL metadata slowdowns by correlating logs with query timings, fixed them with index and query tuning, then added health checks to catch regressions early."
+      ]
+    },
+    {
+      "role": "Software Engineer",
+      "org": "Rigel Infotech",
+      "dates": "May 2023 – Jun 2024",
+      "points": [
+        "Built ERP, billing and inventory services handling 5K concurrent requests, cutting P95 latency 35% and scaling capacity 3×.",
+        "Raised test coverage to 78% and reduced production defects 40%.",
+        "Shortened deployments from 47 to 25 minutes by automating the release pipeline."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Master of Science in Computer Science",
+      "school": "Stevens Institute of Technology",
+      "dates": "Aug 2024 – May 2026",
+      "detail": "GPA 3.7/4"
+    },
+    {
+      "degree": "Bachelor of Engineering in Computer Science",
+      "school": "University of Mumbai",
+      "dates": "Jun 2019 – May 2024",
+      "detail": "GPA 3.90/4"
+    }
+  ],
+  "openSource": [
+    {
+      "name": "ONNX-MLIR",
+      "url": "https://github.com/onnx/onnx-mlir",
+      "text": "Contributed 3 failure-mode checks with 18 CTest cases running under AddressSanitizer in GitHub Actions CI."
+    },
+    {
+      "name": "Saayam for All",
+      "url": "https://github.com/saayam-for-all",
+      "text": "Volunteer backend engineer on the volunteer platform; also review contributors' pull requests."
+    }
+  ],
+  "achievements": [
+    {
+      "title": "HackerRank Orchestrate (Agentic AI)",
+      "text": "Placed 12th of 1,343, 20th of 1,982 and 64th of 3,062 across three global rounds."
+    },
+    {
+      "title": "BAPS community",
+      "text": "Public speaker and event organizer since 2013: 10+ community events on healthcare, youth development and addiction-free living."
+    }
+  ],
+  "skills": {
+    "Languages": [
+      "Python",
+      "Go",
+      "Java",
+      "C++",
+      "TypeScript",
+      "JavaScript",
+      "SQL",
+      "Kotlin",
+      "Rust"
+    ],
+    "Backend & Distributed": [
+      "FastAPI",
+      "Spring Boot",
+      "Kafka",
+      "Redis",
+      "gRPC",
+      "PostgreSQL",
+      "Celery",
+      "WebSocket"
+    ],
+    "AI / ML": [
+      "LangGraph",
+      "MCP",
+      "PyTorch",
+      "ONNX",
+      "RAG",
+      "LLM evaluation",
+      "OpenTelemetry"
+    ],
+    "Cloud & DevOps": [
+      "AWS",
+      "Docker",
+      "Kubernetes",
+      "Terraform",
+      "GitHub Actions",
+      "Prometheus"
+    ],
+    "Data": [
+      "Spark",
+      "Airflow",
+      "dbt",
+      "DuckDB",
+      "Snowflake",
+      "pandas"
+    ]
+  },
+  "certifications": [
+    {
+      "name": "AI Agents (LinkedIn Learning)",
+      "url": "https://drive.google.com/file/d/19A78pmSBD2UYGRwTXkokx8JyFY22xG8U/view?usp=sharing"
+    },
+    {
+      "name": "AWS Cloud Practitioner",
+      "url": "https://www.linkedin.com/learning/certificates/9dc613243aa47660ad8f40b0357ba3543c7150967c886c28c37e6fd581bd88e9?trk=share_certificate"
+    },
+    {
+      "name": "Python (IIT Bombay)",
+      "url": "https://drive.google.com/file/d/1x7tMSSzcOhnCvX7HPVbH8IS0pAIHRFrR/view?usp=share_link"
+    },
+    {
+      "name": "Google Analytics",
+      "url": "https://drive.google.com/file/d/1sahTFYrbvwxr38lT64KsuIhc6tqAaXnW/view?usp=share_link"
+    },
+    {
+      "name": "Orchestrate (HackerRank)",
+      "url": "https://drive.google.com/file/d/1eb4Vs8rwtdQeMemHvKlBnrRfvfEdZtQy/view?usp=drive_link"
+    },
+    {
+      "name": "IBM Bob Hackathon (IBM)",
+      "url": "https://drive.google.com/file/d/1TcKsx9ZDz8ErMlo79VWkNSCYJGDRYt0f/view?usp=drive_link"
+    }
+  ],
+  "timeline": [
+    {
+      "year": "2013",
+      "date": "2013",
+      "title": "Found my voice on stage",
+      "org": "BAPS",
+      "tag": "Community",
+      "text": "Started public speaking and organizing community events: 10+ events on healthcare, youth development and addiction-free living since."
+    },
+    {
+      "year": "2019",
+      "date": "Jun 2019",
+      "title": "Bachelor of Engineering, Computer Science",
+      "org": "University of Mumbai",
+      "tag": "Education",
+      "text": "Began my engineering degree and fell for systems and data structures."
+    },
+    {
+      "year": "2023",
+      "date": "May 2023 – Jun 2024",
+      "title": "Software Engineer",
+      "org": "Rigel Infotech",
+      "tag": "Industry",
+      "exp": 1
+    },
+    {
+      "year": "2024",
+      "date": "May 2024",
+      "title": "Graduated with a 3.90/4 GPA",
+      "org": "University of Mumbai",
+      "tag": "Milestone",
+      "text": "Completed the Bachelor of Engineering in Computer Science."
+    },
+    {
+      "year": "2024",
+      "date": "Aug 2024",
+      "title": "Master of Science, Computer Science",
+      "org": "Stevens Institute of Technology",
+      "tag": "Education",
+      "text": "Started graduate study in Hoboken, NJ."
+    },
+    {
+      "year": "2025",
+      "date": "Jan 2025 – Dec 2025",
+      "title": "Research Assistant",
+      "org": "Stevens AIML Lab",
+      "tag": "Research",
+      "exp": 0
+    },
+    {
+      "year": "2026",
+      "date": "May 2026",
+      "title": "Master of Science completed",
+      "org": "Stevens Institute of Technology",
+      "tag": "Milestone",
+      "text": "Graduated with a 3.7/4 GPA."
+    },
+    {
+      "year": "2026",
+      "date": "2026",
+      "title": "Built and measured 12 systems",
+      "org": "Independent",
+      "tag": "Building",
+      "text": "A payments ledger, multi-agent platforms, a C++ market engine and more, each with tests and measured results. Contributed failure-mode checks to ONNX-MLIR."
+    },
+    {
+      "year": "Now",
+      "date": "Today",
+      "title": "Looking for my next team",
+      "org": "Open to opportunities",
+      "tag": "Next",
+      "text": "Open to full-time Software Engineer and AI/ML roles in backend, AI/ML and distributed systems."
+    }
+  ],
+  "roles": [
+    "Backend Engineer",
+    "AI/ML Engineer",
+    "Distributed Systems Engineer",
+    "Agent Platform Builder"
+  ]
+}

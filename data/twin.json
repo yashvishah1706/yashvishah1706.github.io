@@ -1,0 +1,375 @@
+{
+  "intro": "Hi, I'm Yashvi's digital twin. Ask me about her work, projects or skills. I answer from the verified facts on this site, so if I don't know something, I'll say so.",
+  "starters": [
+    "Who are you?",
+    "What projects are you most proud of?",
+    "What are your skills?",
+    "Are you available for opportunities?",
+    "How can I reach you?"
+  ],
+  "pills": [
+    {
+      "label": "Me",
+      "q": "Who are you?"
+    },
+    {
+      "label": "Projects",
+      "q": "What projects are you most proud of?"
+    },
+    {
+      "label": "Skills",
+      "q": "What are your skills?"
+    },
+    {
+      "label": "Resume",
+      "q": "Can I see your resume?"
+    },
+    {
+      "label": "Contact",
+      "q": "How can I reach you?"
+    }
+  ],
+  "intents": [
+    {
+      "id": "about",
+      "q": "Who are you?",
+      "cat": "Me",
+      "keys": [
+        "who",
+        "yourself",
+        "introduce",
+        "background",
+        "bio",
+        "intro",
+        "name",
+        "called"
+      ],
+      "text": "I'm Yashvi Shah, a software engineer who builds backend systems and AI agent platforms that keep working when things fail. I finished my MS in Computer Science at Stevens Institute of Technology in May 2026.",
+      "follow": [
+        "Where have you worked?",
+        "What projects are you most proud of?",
+        "What are you looking for?"
+      ]
+    },
+    {
+      "id": "looking",
+      "q": "What are you looking for?",
+      "cat": "Me",
+      "keys": [
+        "looking",
+        "seeking",
+        "want",
+        "wanted",
+        "ideal",
+        "next",
+        "target",
+        "roles",
+        "position",
+        "positions"
+      ],
+      "text": "Full-time Software Engineer and AI/ML roles, with a focus on backend, AI/ML and distributed systems.",
+      "follow": [
+        "What projects are you most proud of?",
+        "Are you available for opportunities?",
+        "How can I reach you?"
+      ],
+      "links": [
+        "linkedin"
+      ]
+    },
+    {
+      "id": "availability",
+      "q": "Are you available for opportunities?",
+      "cat": "Me",
+      "keys": [
+        "available",
+        "availability",
+        "open",
+        "opportunities",
+        "opportunity",
+        "hire",
+        "hiring",
+        "interview",
+        "interviewing"
+      ],
+      "text": "I'm open to full-time roles. If you have a role in mind, message me and we can talk.",
+      "follow": [
+        "How can I reach you?",
+        "Can I see your resume?",
+        "What projects are you most proud of?"
+      ],
+      "links": [
+        "linkedin"
+      ]
+    },
+    {
+      "id": "logistics",
+      "q": "What about start date and work authorization?",
+      "cat": "Me",
+      "keys": [
+        "authorization",
+        "authorized",
+        "visa",
+        "sponsorship",
+        "sponsor",
+        "h1b",
+        "h-1b",
+        "salary",
+        "compensation",
+        "pay",
+        "relocate",
+        "relocation",
+        "remote",
+        "hybrid",
+        "onsite",
+        "on-site",
+        "start date",
+        "notice",
+        "citizenship",
+        "eligible"
+      ],
+      "text": "Start date, location, compensation and work authorization are best handled directly, so please message me and I'll give you an exact answer.",
+      "follow": [
+        "How can I reach you?",
+        "Can I see your resume?",
+        "What are you looking for?"
+      ],
+      "links": [
+        "linkedin"
+      ]
+    },
+    {
+      "id": "contact",
+      "q": "How can I reach you?",
+      "cat": "Contact",
+      "keys": [
+        "reach",
+        "contact",
+        "email",
+        "message",
+        "linkedin",
+        "connect",
+        "talk",
+        "call",
+        "phone",
+        "touch",
+        "github"
+      ],
+      "text": "The fastest way is LinkedIn. My code is on GitHub.",
+      "follow": [
+        "Can I see your resume?",
+        "What projects are you most proud of?",
+        "Are you available for opportunities?"
+      ],
+      "links": [
+        "linkedin",
+        "github",
+        "email"
+      ]
+    },
+    {
+      "id": "resume",
+      "q": "Can I see your resume?",
+      "cat": "Resume",
+      "keys": [
+        "resume",
+        "cv",
+        "curriculum",
+        "vitae"
+      ],
+      "text": "Grab it below.",
+      "textNoResume": "My resume isn't posted on this page yet. Message me on LinkedIn and I'll send the right version for the role.",
+      "follow": [
+        "How can I reach you?",
+        "Where have you worked?",
+        "What are your skills?"
+      ],
+      "links": [
+        "resume",
+        "linkedin"
+      ]
+    },
+    {
+      "id": "location",
+      "q": "Where are you based?",
+      "cat": "Me",
+      "keys": [
+        "based",
+        "location",
+        "city",
+        "jersey",
+        "nj",
+        "live",
+        "lives",
+        "located"
+      ],
+      "text": "I'd rather not list my location publicly. For location, relocation or remote questions, message me directly.",
+      "follow": [
+        "Are you available for opportunities?",
+        "How can I reach you?"
+      ],
+      "links": [
+        "linkedin"
+      ]
+    },
+    {
+      "id": "site",
+      "q": "How was this site built?",
+      "cat": "Me",
+      "keys": [
+        "site",
+        "website",
+        "portfolio",
+        "built",
+        "build",
+        "made",
+        "automate",
+        "automated",
+        "deploy",
+        "chatbot",
+        "bot",
+        "twin",
+        "gpt",
+        "powered"
+      ],
+      "text": "This site is plain HTML generated by a small Node script. GitHub Actions syncs my repositories every day, rebuilds the page and deploys it, so it updates itself.\n\nI'm not a language model: I match your question to the verified facts on this page, which means I can't invent anything. If I don't know, I'll say so.",
+      "follow": [
+        "What projects are you most proud of?",
+        "Why does it say synthetic data?",
+        "How can I reach you?"
+      ],
+      "links": [
+        "github"
+      ]
+    },
+    {
+      "id": "synthetic",
+      "q": "Why does it say synthetic data?",
+      "cat": "Projects",
+      "keys": [
+        "synthetic",
+        "simulated",
+        "simulation",
+        "fake",
+        "generated",
+        "production",
+        "measured",
+        "verified",
+        "badge",
+        "honest",
+        "trust",
+        "real"
+      ],
+      "text": "Most of my project numbers come from runs I measured on generated test data, not production traffic, so those cards carry a \"synthetic data\" badge. The measurements are real; the workload is simulated. A few projects, like OpenClaw (about 16 real users), aren't badged.",
+      "follow": [
+        "What projects are you most proud of?",
+        "Tell me about OpenClaw",
+        "What are your skills?"
+      ]
+    }
+  ],
+  "techNotes": {
+    "AWS": "CloudPipe runs against an AWS emulator, not a live account. I've also deployed to AWS in coursework and in my role at Rigel Infotech.",
+    "Spring Boot": "I also used Spring Boot in my role at Rigel Infotech."
+  },
+  "queryAliases": {
+    "Go": [
+      "golang"
+    ],
+    "PostgreSQL": [
+      "postgres"
+    ],
+    "Kubernetes": [
+      "k8s"
+    ],
+    "JavaScript": [
+      "js"
+    ],
+    "TypeScript": [
+      "ts"
+    ],
+    "C++": [
+      "cpp"
+    ],
+    "AWS": [
+      "amazon web services"
+    ]
+  },
+  "projectAliases": {
+    "AWS": [
+      "boto3",
+      "s3",
+      "lambda",
+      "dynamodb",
+      "sqs",
+      "step functions"
+    ],
+    "C++": [
+      "c++20",
+      "c++17"
+    ],
+    "Go": [
+      "golang"
+    ],
+    "PostgreSQL": [
+      "postgres"
+    ],
+    "Kubernetes": [
+      "k8s"
+    ],
+    "JavaScript": [
+      "node.js"
+    ]
+  },
+  "categoryKeys": {
+    "AI/ML": [
+      "ai",
+      "ml",
+      "machine learning",
+      "llm",
+      "agents",
+      "genai",
+      "artificial"
+    ],
+    "Backend": [
+      "backend",
+      "back-end",
+      "api",
+      "apis",
+      "server"
+    ],
+    "Distributed Systems": [
+      "distributed",
+      "reliability",
+      "fault tolerance",
+      "scalable",
+      "scale",
+      "concurrency"
+    ],
+    "Systems": [
+      "low latency",
+      "performance",
+      "lock-free",
+      "systems programming"
+    ],
+    "Cloud": [
+      "cloud",
+      "infrastructure",
+      "devops"
+    ],
+    "Data": [
+      "data engineering",
+      "analytics",
+      "pipelines",
+      "etl",
+      "lakehouse"
+    ],
+    "Full-stack": [
+      "full-stack",
+      "fullstack",
+      "frontend",
+      "front-end",
+      "web"
+    ]
+  }
+}
