@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-11-30T15:50:57.843Z",
+  "fetchedAt": "2026-12-04T22:50:15.130Z",
   "user": {
     "login": "yashvishah1706",
-    "publicRepos": 30,
+    "publicRepos": 31,
     "followers": 0,
     "avatar": "https://avatars.githubusercontent.com/u/55774876?v=4"
   },
@@ -157,7 +157,7 @@
       "name": "dev_agent",
       "url": "https://github.com/yashvishah1706/dev_agent",
       "homepage": "",
-      "description": "Autonomous Developer Assistant Platform \u2014 AI agents that analyze any GitHub repo`    ",
+      "description": "Autonomous Developer Assistant Platform — AI agents that analyze any GitHub repo`    ",
       "language": "Python",
       "languages": {
         "Python": 104210,
@@ -276,7 +276,7 @@
       "name": "Kepler_Exoplanet_Analysis",
       "url": "https://github.com/yashvishah1706/Kepler_Exoplanet_Analysis",
       "homepage": "",
-      "description": "This project explores NASA\u2019s Kepler Space Telescope dataset to classify and analyze potential exoplanets. Using machine learning techniques, we preprocess, reduce dimensionality, and apply classification models to distinguish between confirmed exoplanets, candidates, and false positives.",
+      "description": "This project explores NASA’s Kepler Space Telescope dataset to classify and analyze potential exoplanets. Using machine learning techniques, we preprocess, reduce dimensionality, and apply classification models to distinguish between confirmed exoplanets, candidates, and false positives.",
       "language": "Jupyter Notebook",
       "languages": {
         "Jupyter Notebook": 5989949
