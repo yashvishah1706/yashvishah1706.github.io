@@ -16,6 +16,12 @@ export type Card = {
   problem?: string;
   design?: string;
   limits?: string;
+  leadLabel?: string;
+  leadSub?: string;
+  leadNote?: string;
+  challenge?: string;
+  built?: string;
+  result?: string;
   repo: RepoInfo | null;
 };
 export type MiniRepo = { name: string; url: string; description: string; language: string; stars: number; pushedAt: string };
@@ -41,6 +47,7 @@ type Profile = {
   email: string;
   hasResume: boolean;
   photo: string | null;
+  photoCard: string | null;
   links: { github: string; linkedin: string; resume: string };
   stats: { value: string; label: string }[];
   experience: { role: string; org: string; dates: string; points: string[] }[];

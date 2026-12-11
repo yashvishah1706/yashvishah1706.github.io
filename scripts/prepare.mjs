@@ -18,6 +18,7 @@ let publicFiles = [];
 try { publicFiles = (await readdir(new URL("public/", root))).filter((f) => !f.startsWith(".")); } catch { /* no public dir */ }
 const hasResume = publicFiles.includes(profile.links.resume);
 const photo = ["me.jpg", "me.jpeg", "me.png", "me.webp"].find((f) => publicFiles.includes(f)) || null;
+const photoCard = ["me-card.jpg", "me-card.png", "me-card.webp"].find((f) => publicFiles.includes(f)) || photo;
 // ---------- match curated projects to real repos ----------
 const repoByName = new Map(github.repos.map((r) => [norm(r.name), r]));
 const used = new Set();
@@ -81,7 +82,7 @@ kb.push({ id: "education", q: "Where did you study?", keys: ["education", "degre
 kb.push({ id: "skills", q: "What are your skills?", keys: ["skill", "skills", "stack", "technologies", "technology", "tools", "toolbox", "languages", "tech"],
   text: Object.entries(profile.skills).map(([k, v]) => `${k}: ${v.join(", ")}`).join("\n"), follow: ["What projects are you most proud of?", "Do you know Go?", "Where have you worked?"], links: [] });
 kb.push({ id: "projects", q: "What projects are you most proud of?", keys: ["project", "projects", "proud", "portfolio", "showcase", "best", "work"],
-  text: "A few I'm proud of:\n" + bullets(topCards.map((c) => `${c.title}: ${leadOf(c)}`)) + "\n\nProjects marked \"test data\" were measured on generated test data, not production traffic.",
+  text: "A few I'm proud of:\n" + bullets(topCards.map((c) => `${c.title}: ${leadOf(c)}`)) + "\n\nThese were measured on generated test data, not production traffic.",
   follow: topCards.slice(0, 3).map(askAbout), links: [] });
 const catKeys = twin.categoryKeys || {};
 for (const c of categories) {
@@ -128,7 +129,7 @@ const techs = [...techMap.values()].map((name) => {
   let text;
   if (using.length) {
     text = `Yes. ${name} shows up in ${using.length} of my projects:\n` + bullets(using.slice(0, 3).map((c) => `${c.title}: ${leadOf(c)}`));
-    if (using.some((c) => c.simulated)) text += "\n\nProjects marked \"test data\" were measured on generated test data.";
+    if (using.some((c) => c.simulated)) text += "\n\nThese were measured on generated test data.";
   } else {
     text = `${name} is part of my ${group || "toolbox"}, but none of my showcase projects centers on it, so ask me directly for specifics.`;
   }
@@ -141,7 +142,7 @@ const twinPayload = { intro: twin.intro, starters: twin.starters, pills: twin.pi
 const site = {
   generatedAt: new Date().toISOString(),
   githubFetchedAt: github.fetchedAt,
-  profile: { ...profile, hasResume, photo },
+  profile: { ...profile, hasResume, photo, photoCard },
   cards: cards.map(({ repoData: r, ...p }) => ({ ...p, repo: r ? { name: r.name, url: r.url, homepage: r.homepage || "", stars: r.stars || 0, pushedAt: r.pushedAt } : null })),
   categories,
   moreRepos: moreRepos.map((r) => ({ name: r.name, url: r.url, description: r.description || "", language: r.language || "", stars: r.stars || 0, pushedAt: r.pushedAt })),
