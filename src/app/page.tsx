@@ -15,14 +15,21 @@ import { ArrowUpRight, Award, FileText, GraduationCap, Trophy } from "lucide-rea
 
 const D = 0.04;
 
+// Six-column grid on wide screens, so the last row of skill cards always reaches the right edge.
+function skillSpan(i: number, n: number) {
+  if (n % 3 === 2 && i >= n - 2) return "lg:col-span-3";
+  if (n % 3 === 1 && i === n - 1) return "lg:col-span-6";
+  return "lg:col-span-2";
+}
+
 export default function Page() {
   return (
-    <main className="min-h-dvh flex flex-col gap-24 relative">
-      {/* Hero */}
+    <main className="min-h-dvh flex flex-col gap-28 relative">
+      {/* Hero: intro on the left, avatar and key numbers on the right */}
       <section id="hero" className="relative">
-        <div aria-hidden className="pointer-events-none absolute -inset-x-24 -top-24 h-[420px] -z-10 bg-[radial-gradient(ellipse_at_30%_30%,rgba(99,102,241,0.16),transparent_60%),radial-gradient(ellipse_at_80%_20%,rgba(139,92,246,0.14),transparent_55%)] blur-2xl" />
-        <div className="flex flex-col-reverse md:flex-row gap-6 md:items-center justify-between">
-          <div className="flex flex-col gap-3">
+        <div aria-hidden className="pointer-events-none absolute -inset-x-24 -top-24 h-[480px] -z-10 bg-[radial-gradient(ellipse_at_25%_30%,rgba(99,102,241,0.16),transparent_60%),radial-gradient(ellipse_at_85%_25%,rgba(139,92,246,0.14),transparent_55%)] blur-2xl" />
+        <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:items-center">
+          <div className="flex flex-col gap-4">
             <BlurFade delay={D}>
               <div className="inline-flex items-center gap-2 rounded-full border bg-background/80 px-3 py-1 text-xs font-medium text-muted-foreground w-fit">
                 <span className="relative flex size-2">
@@ -34,88 +41,84 @@ export default function Page() {
             </BlurFade>
             <BlurFadeText
               delay={D * 2}
-              className="text-4xl font-semibold tracking-[0.02em] [word-spacing:0.08em] sm:text-6xl lg:text-7xl"
+              className="text-5xl font-semibold tracking-[0.02em] [word-spacing:0.08em] sm:text-6xl xl:text-7xl"
               yOffset={8}
               text={P.name.toUpperCase()}
             />
             <BlurFadeText delay={D * 3} className={`text-lg md:text-xl font-medium ${ACCENT.text}`} text={P.headline} />
-          </div>
-          <BlurFade delay={D}>
-            <Avatar className="size-24 md:size-36 border rounded-full shadow-xl shadow-indigo-500/20 ring-4 ring-background">
-              {P.photo && <AvatarImage alt={P.name} src={`/${P.photo}`} />}
-              <AvatarFallback className="text-2xl md:text-3xl font-semibold tracking-tight bg-linear-to-br from-indigo-500 via-violet-500 to-sky-500 text-white">{initials(P.name)}</AvatarFallback>
-            </Avatar>
-          </BlurFade>
-        </div>
-        <BlurFade delay={D * 4}>
-          <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">{P.pitch}</p>
-        </BlurFade>
-        <BlurFade delay={D * 5}>
-          <div className="mt-6 flex flex-wrap gap-2">
-            <TwinButton />
-            <a href={P.links.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-2 rounded-lg border px-4 text-sm font-medium hover:bg-muted transition-colors">
-              <Icons.linkedin className="size-4" /> LinkedIn
-            </a>
-            <a href={P.links.github} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-2 rounded-lg border px-4 text-sm font-medium hover:bg-muted transition-colors">
-              <Icons.github className="size-4" /> GitHub
-            </a>
-            {P.hasResume && (
-              <a href={`/${P.links.resume}`} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-2 rounded-lg border px-4 text-sm font-medium hover:bg-muted transition-colors">
-                <FileText className="size-4" /> Resume
-              </a>
-            )}
-          </div>
-        </BlurFade>
-      </section>
-
-      {/* Stats */}
-      <section id="stats" aria-label="Highlights">
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          {P.stats.map((s, i) => (
-            <BlurFade key={s.label} delay={D * 6 + i * 0.05}>
-              <div className={`h-full rounded-2xl border p-5 ${indexTone(i).soft}`}>
-                <div className={`text-3xl font-semibold tracking-tight tabular-nums ${indexTone(i).text}`}>{s.value}</div>
-                <div className="mt-1.5 text-sm leading-snug text-muted-foreground">{s.label}</div>
+            <BlurFade delay={D * 4}>
+              <p className="mt-2 text-pretty text-lg leading-relaxed text-muted-foreground">{P.pitch}</p>
+            </BlurFade>
+            <BlurFade delay={D * 5}>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <TwinButton />
+                <a href={P.links.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-2 rounded-lg border bg-background px-4 text-sm font-medium hover:bg-muted transition-colors">
+                  <Icons.linkedin className="size-4" /> LinkedIn
+                </a>
+                <a href={P.links.github} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-2 rounded-lg border bg-background px-4 text-sm font-medium hover:bg-muted transition-colors">
+                  <Icons.github className="size-4" /> GitHub
+                </a>
+                {P.hasResume && (
+                  <a href={`/${P.links.resume}`} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-2 rounded-lg border bg-background px-4 text-sm font-medium hover:bg-muted transition-colors">
+                    <FileText className="size-4" /> Resume
+                  </a>
+                )}
               </div>
             </BlurFade>
-          ))}
-        </div>
-      </section>
-
-      {/* Experience */}
-      <section id="work" className="flex flex-col gap-y-10">
-        <BlurFade delay={D * 7}>
-          <SectionHeader pill="Experience" title="Where I've worked" />
-        </BlurFade>
-        <BlurFade delay={D * 8}>
-          <WorkSection />
-        </BlurFade>
-      </section>
-
-      {/* Education */}
-      <section id="education" className="flex flex-col gap-y-10">
-        <BlurFade delay={D * 9}>
-          <SectionHeader pill="Education" title="Where I studied" />
-        </BlurFade>
-        <div className="grid gap-3 sm:grid-cols-2">
-          {P.education.map((e, i) => (
-            <BlurFade key={e.school} delay={D * 10 + i * 0.05}>
-              <div className="h-full rounded-2xl border bg-card p-5 flex flex-col gap-3">
-                <div className="flex items-center justify-between gap-3">
-                  <div className={`size-10 flex-none grid place-items-center rounded-full border ${indexTone(i + 4).soft} ${indexTone(i + 4).ring}`}>
-                    <GraduationCap className={`size-5 ${indexTone(i + 4).text}`} />
+          </div>
+          <div className="flex flex-col items-center gap-6">
+            <BlurFade delay={D}>
+              <Avatar className="size-28 md:size-36 border rounded-full shadow-xl shadow-indigo-500/20 ring-4 ring-background">
+                {P.photo && <AvatarImage alt={P.name} src={`/${P.photo}`} />}
+                <AvatarFallback className="text-3xl md:text-4xl font-semibold tracking-tight bg-linear-to-br from-indigo-500 via-violet-500 to-sky-500 text-white">{initials(P.name)}</AvatarFallback>
+              </Avatar>
+            </BlurFade>
+            <div id="stats" aria-label="Highlights" className="grid w-full grid-cols-2 gap-3">
+              {P.stats.map((s, i) => (
+                <BlurFade key={s.label} delay={D * 6 + i * 0.05}>
+                  <div className={`h-full rounded-2xl border p-5 ${indexTone(i).soft}`}>
+                    <div className={`text-3xl font-semibold tracking-tight tabular-nums ${indexTone(i).text}`}>{s.value}</div>
+                    <div className="mt-1.5 text-sm leading-snug text-muted-foreground">{s.label}</div>
                   </div>
-                  <span className="text-xs tabular-nums text-muted-foreground">{e.dates}</span>
+                </BlurFade>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Experience and education */}
+      <section id="work" className="band flex flex-col gap-y-10">
+        <BlurFade delay={D * 7}>
+          <SectionHeader pill="Experience" title="Where I've worked and studied" />
+        </BlurFade>
+        <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
+          <BlurFade delay={D * 8}>
+            <WorkSection />
+          </BlurFade>
+          <div id="education" className="flex flex-col gap-3">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Education</h3>
+        <div className="grid gap-3">
+            {P.education.map((e, i) => (
+              <BlurFade key={e.school} delay={D * 10 + i * 0.05}>
+                <div className="h-full rounded-2xl border bg-card p-5 flex flex-col gap-3">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className={`size-10 flex-none grid place-items-center rounded-full border ${indexTone(i + 4).soft} ${indexTone(i + 4).ring}`}>
+                      <GraduationCap className={`size-5 ${indexTone(i + 4).text}`} />
+                    </div>
+                    <span className="text-xs tabular-nums text-muted-foreground">{e.dates}</span>
+                  </div>
+                  <div className="font-semibold leading-snug">{e.school}</div>
+                  <div className="text-sm text-muted-foreground leading-relaxed">
+                    {e.degree}
+                    <br />
+                    <span className={`font-medium ${indexTone(i + 4).text}`}>{e.detail}</span>
+                  </div>
                 </div>
-                <div className="font-semibold leading-snug">{e.school}</div>
-                <div className="text-sm text-muted-foreground leading-relaxed">
-                  {e.degree}
-                  <br />
-                  <span className={`font-medium ${indexTone(i + 4).text}`}>{e.detail}</span>
-                </div>
-              </div>
-            </BlurFade>
-          ))}
+              </BlurFade>
+            ))}
+          </div>
+            </div>
         </div>
       </section>
 
@@ -124,12 +127,12 @@ export default function Page() {
         <BlurFade delay={D * 11}>
           <SectionHeader pill="Skills" title="What I work with" />
         </BlurFade>
-        <div className="flex flex-col gap-4">
-          {Object.entries(P.skills).map(([group, items], gi) => (
-            <BlurFade key={group} delay={D * 12 + gi * 0.04}>
-              <div className="flex flex-col sm:flex-row sm:items-start gap-2">
-                <div className="text-sm font-medium sm:w-44 flex-none pt-1 flex items-center gap-2">
-                  <span className={`size-2 rounded-full ${indexTone(gi).dot}`} />
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
+          {Object.entries(P.skills).map(([group, items], gi, all) => (
+            <BlurFade key={group} delay={D * 12 + gi * 0.04} className={`h-full ${skillSpan(gi, all.length)}`}>
+              <div className="h-full rounded-2xl border bg-card p-5 flex flex-col gap-3">
+                <div className="text-sm font-semibold flex items-center gap-2">
+                  <span className={`size-2.5 rounded-full ${indexTone(gi).dot}`} />
                   {group}
                 </div>
                 <div className="flex flex-wrap gap-1.5">
@@ -146,7 +149,7 @@ export default function Page() {
       </section>
 
       {/* Projects */}
-      <section id="projects">
+      <section id="projects" className="band">
         <BlurFade delay={D * 13}>
           <ProjectsSection />
         </BlurFade>
@@ -160,7 +163,7 @@ export default function Page() {
       </section>
 
       {/* GitHub, auto-updated */}
-      <section id="github">
+      <section id="github" className="band">
         <BlurFade delay={D * 15}>
           <GithubSection />
         </BlurFade>

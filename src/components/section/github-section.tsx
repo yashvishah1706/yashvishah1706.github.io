@@ -37,7 +37,7 @@ export default function GithubSection() {
           </div>
         </div>
       )}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
         {repos.map((r) => (
           <a key={r.name} href={r.url} target="_blank" rel="noopener noreferrer" className="group flex flex-col gap-1.5 rounded-xl border p-4 hover:ring-2 hover:ring-muted transition-all">
             <div className="flex items-center justify-between gap-2">

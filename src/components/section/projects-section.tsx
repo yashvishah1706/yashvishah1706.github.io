@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 import { ACCENT, categoryTone } from "@/lib/colors";
 import { ArrowUpRight, ChevronDown, Search, Star } from "lucide-react";
 
-const INITIAL = 6;
+const INITIAL = 6; // two full rows of three
 
 function ProjectCard({ p, now }: { p: Card; now: number | null }) {
   const [open, setOpen] = useState(false);
@@ -162,7 +162,7 @@ export default function ProjectsSection() {
           ))}
         </div>
       </div>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((p) => (
           <ProjectCard key={p.id} p={p} now={now} />
         ))}
