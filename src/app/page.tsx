@@ -69,7 +69,7 @@ export default function Page() {
           <div className="flex flex-col items-center gap-6">
             <BlurFade delay={D}>
               <Avatar className="size-28 md:size-36 border rounded-full shadow-xl shadow-indigo-500/20 ring-4 ring-background">
-                {P.photo && <AvatarImage alt={P.name} src={`/${P.photo}`} />}
+                {P.photo && <AvatarImage alt={P.name} src={`/${P.photo}`} className="object-cover" />}
                 <AvatarFallback className="text-3xl md:text-4xl font-semibold tracking-tight bg-linear-to-br from-indigo-500 via-violet-500 to-sky-500 text-white">{initials(P.name)}</AvatarFallback>
               </Avatar>
             </BlurFade>
