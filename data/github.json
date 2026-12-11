@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-11T20:24:17.680Z",
+  "fetchedAt": "2026-12-11T20:45:44.300Z",
   "user": {
     "login": "yashvishah1706",
     "publicRepos": 32,
@@ -12,12 +12,22 @@
       "url": "https://github.com/yashvishah1706/ShipGate",
       "homepage": "",
       "description": "",
-      "language": "",
-      "languages": {},
+      "language": "Python",
+      "languages": {
+        "Python": 431594,
+        "TypeScript": 233464,
+        "JavaScript": 24733,
+        "Java": 18700,
+        "CSS": 12536,
+        "HCL": 4247,
+        "HTML": 1362,
+        "Shell": 1221,
+        "Dockerfile": 1089
+      },
       "topics": [],
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-12-11T20:11:09Z",
+      "pushedAt": "2026-12-11T20:33:27Z",
       "createdAt": "2026-12-11T20:11:07Z"
     },
     {
