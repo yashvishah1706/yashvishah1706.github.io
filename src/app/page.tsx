@@ -17,9 +17,10 @@ const D = 0.04;
 
 export default function Page() {
   return (
-    <main className="min-h-dvh flex flex-col gap-16 relative">
+    <main className="min-h-dvh flex flex-col gap-24 relative">
       {/* Hero */}
-      <section id="hero">
+      <section id="hero" className="relative">
+        <div aria-hidden className="pointer-events-none absolute -inset-x-24 -top-24 h-[420px] -z-10 bg-[radial-gradient(ellipse_at_30%_30%,rgba(99,102,241,0.16),transparent_60%),radial-gradient(ellipse_at_80%_20%,rgba(139,92,246,0.14),transparent_55%)] blur-2xl" />
         <div className="flex flex-col-reverse md:flex-row gap-6 md:items-center justify-between">
           <div className="flex flex-col gap-3">
             <BlurFade delay={D}>
@@ -33,21 +34,21 @@ export default function Page() {
             </BlurFade>
             <BlurFadeText
               delay={D * 2}
-              className="text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl"
+              className="text-4xl font-semibold tracking-[0.02em] [word-spacing:0.08em] sm:text-6xl lg:text-7xl"
               yOffset={8}
               text={P.name.toUpperCase()}
             />
             <BlurFadeText delay={D * 3} className={`text-lg md:text-xl font-medium ${ACCENT.text}`} text={P.headline} />
           </div>
           <BlurFade delay={D}>
-            <Avatar className="size-24 md:size-32 border rounded-full shadow-lg ring-4 ring-muted">
+            <Avatar className="size-24 md:size-36 border rounded-full shadow-xl shadow-indigo-500/20 ring-4 ring-background">
               {P.photo && <AvatarImage alt={P.name} src={`/${P.photo}`} />}
               <AvatarFallback className="text-2xl md:text-3xl font-semibold tracking-tight bg-linear-to-br from-indigo-500 via-violet-500 to-sky-500 text-white">{initials(P.name)}</AvatarFallback>
             </Avatar>
           </BlurFade>
         </div>
         <BlurFade delay={D * 4}>
-          <p className="mt-6 text-pretty leading-relaxed text-muted-foreground">{P.pitch}</p>
+          <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">{P.pitch}</p>
         </BlurFade>
         <BlurFade delay={D * 5}>
           <div className="mt-6 flex flex-wrap gap-2">
@@ -72,9 +73,9 @@ export default function Page() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {P.stats.map((s, i) => (
             <BlurFade key={s.label} delay={D * 6 + i * 0.05}>
-              <div className={`h-full rounded-xl border p-4 ${indexTone(i).soft}`}>
-                <div className={`text-2xl font-semibold tracking-tight tabular-nums ${indexTone(i).text}`}>{s.value}</div>
-                <div className="mt-1 text-xs leading-snug text-muted-foreground">{s.label}</div>
+              <div className={`h-full rounded-2xl border p-5 ${indexTone(i).soft}`}>
+                <div className={`text-3xl font-semibold tracking-tight tabular-nums ${indexTone(i).text}`}>{s.value}</div>
+                <div className="mt-1.5 text-sm leading-snug text-muted-foreground">{s.label}</div>
               </div>
             </BlurFade>
           ))}
@@ -82,9 +83,9 @@ export default function Page() {
       </section>
 
       {/* Experience */}
-      <section id="work" className="flex flex-col gap-y-6">
+      <section id="work" className="flex flex-col gap-y-10">
         <BlurFade delay={D * 7}>
-          <h2 className="text-xl font-bold">Work Experience</h2>
+          <SectionHeader pill="Experience" title="Where I've worked" />
         </BlurFade>
         <BlurFade delay={D * 8}>
           <WorkSection />
@@ -92,26 +93,26 @@ export default function Page() {
       </section>
 
       {/* Education */}
-      <section id="education" className="flex flex-col gap-y-6">
+      <section id="education" className="flex flex-col gap-y-10">
         <BlurFade delay={D * 9}>
-          <h2 className="text-xl font-bold">Education</h2>
+          <SectionHeader pill="Education" title="Where I studied" />
         </BlurFade>
-        <div className="flex flex-col gap-6">
+        <div className="grid gap-3 sm:grid-cols-2">
           {P.education.map((e, i) => (
             <BlurFade key={e.school} delay={D * 10 + i * 0.05}>
-              <div className="flex items-center gap-x-3 justify-between">
-                <div className="flex items-center gap-x-3 min-w-0">
-                  <div className={`size-10 flex-none grid place-items-center rounded-full border shadow ring-2 ${indexTone(i + 4).soft} ${indexTone(i + 4).ring}`}>
+              <div className="h-full rounded-2xl border bg-card p-5 flex flex-col gap-3">
+                <div className="flex items-center justify-between gap-3">
+                  <div className={`size-10 flex-none grid place-items-center rounded-full border ${indexTone(i + 4).soft} ${indexTone(i + 4).ring}`}>
                     <GraduationCap className={`size-5 ${indexTone(i + 4).text}`} />
                   </div>
-                  <div className="min-w-0 flex flex-col gap-0.5">
-                    <div className="font-semibold leading-tight">{e.school}</div>
-                    <div className="text-sm text-muted-foreground">
-                      {e.degree} · {e.detail}
-                    </div>
-                  </div>
+                  <span className="text-xs tabular-nums text-muted-foreground">{e.dates}</span>
                 </div>
-                <div className="text-xs tabular-nums text-muted-foreground text-right flex-none">{e.dates}</div>
+                <div className="font-semibold leading-snug">{e.school}</div>
+                <div className="text-sm text-muted-foreground leading-relaxed">
+                  {e.degree}
+                  <br />
+                  <span className={`font-medium ${indexTone(i + 4).text}`}>{e.detail}</span>
+                </div>
               </div>
             </BlurFade>
           ))}
@@ -119,9 +120,9 @@ export default function Page() {
       </section>
 
       {/* Skills */}
-      <section id="skills" className="flex flex-col gap-y-5">
+      <section id="skills" className="flex flex-col gap-y-10">
         <BlurFade delay={D * 11}>
-          <h2 className="text-xl font-bold">Skills</h2>
+          <SectionHeader pill="Skills" title="What I work with" />
         </BlurFade>
         <div className="flex flex-col gap-4">
           {Object.entries(P.skills).map(([group, items], gi) => (

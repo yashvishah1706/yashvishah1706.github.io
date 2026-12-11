@@ -58,7 +58,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 }}
               />
             </div>
-            <div className="relative z-10 max-w-3xl mx-auto py-12 pb-32 sm:py-24 px-6">{children}</div>
+            <div className="relative z-10 max-w-4xl mx-auto py-14 pb-36 sm:py-24 px-6">{children}</div>
             <Navbar />
             <Twin />
           </TooltipProvider>
