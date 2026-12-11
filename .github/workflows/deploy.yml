@@ -25,13 +25,16 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
+          cache: npm
+      - name: Install
+        run: npm ci
       - name: Sync GitHub repos
         run: node scripts/fetch_github.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Build site
-        run: node scripts/build.mjs
+        run: npm run build
       - name: Quality checks
         run: node scripts/check.mjs
       - name: Commit refreshed GitHub snapshot
@@ -47,7 +50,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: out
 
   deploy:
     needs: build

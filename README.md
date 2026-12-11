@@ -1,6 +1,8 @@
 # Yashvi Shah · Portfolio
 
-A self-updating portfolio site. Plain Node (no dependencies), deployed to GitHub Pages by GitHub Actions.
+A self-updating portfolio site built with Next.js, Tailwind CSS, shadcn/ui and [Magic UI](https://magicui.design/) (based on Dillion Verma's MIT-licensed [portfolio template](https://github.com/magicuidesign/portfolio)). It is exported as a static site and deployed to GitHub Pages by GitHub Actions.
+
+All content lives in `data/*.json`. You never need to touch the React code to update the site.
 
 ## What runs on its own
 
@@ -18,6 +20,10 @@ What the automation does with your repos:
 - **Everything else** appears under "Recent code" (newest 12), with a language breakdown across all repos. List repo names in `hideRepos` in `profile.json` to keep them off the page.
 - **A repo with a website** (the "Website" field on GitHub) gets a "Live" link on its card.
 - **Quality gate** (`scripts/check.mjs`): blocks a deploy if a project is missing fields, fewer than 2 of its 3 highlights carry a number, or an em-dash slipped in; warns on dead links.
+
+## How it's built
+
+`scripts/prepare.mjs` turns `data/*.json` and the GitHub snapshot into `src/generated/site.json` (project cards matched to repos, language mix, and the digital twin's answers). `next build` then renders the page into `out/`, which GitHub Pages serves. `npm run build` runs both steps.
 
 ## Setup (about 5 minutes)
 
@@ -42,12 +48,13 @@ The "Interview my digital twin" button opens a chat that answers recruiters' que
 ## Editing
 
 - **Your details, experience, stats, skills, certifications:** `data/profile.json`
-- **Projects:** `data/projects.json` (3 highlights each, at least 2 with a number; set `"featured": true` to sort it first, `"simulated": true` to show the "synthetic data" badge)
-- **Resume download button:** drop your PDF in `public/` as `resume.pdf`. Any file in `public/` is published as-is.
+- **Projects:** `data/projects.json` (3 highlights each, at least 2 with a number; set `"featured": true` to sort it first, `"simulated": true` to show the "test data" badge). The first 6 show by default, with a "Show all" button.
+- **Resume download button:** drop your PDF in `public/` as `resume.pdf`. A Resume button appears in the header and the dock automatically. Any file in `public/` is published as-is.
+- **Photo:** drop `me.jpg` (or `.png`/`.webp`) in `public/` and it replaces the "YS" initials circle automatically.
 - **Email:** fill in `"email"` in `profile.json` to add "Copy email" and "Email" buttons (left blank by default so it isn't scraped).
 - **Custom domain:** add a `CNAME` file containing your domain to `public/`, and update `siteUrl`.
 
-Preview locally: `node scripts/build.mjs` and open `dist/index.html`.
+Preview locally: `npm install`, then `npm run dev` and open http://localhost:3000.
 
 ## Optional: rebuild the instant you push to any project repo
 
@@ -67,7 +74,6 @@ jobs:
             -d '{"event_type":"refresh"}'
 ```
 
-## The lab (terminal, simulator, case studies)
+## Case studies
 
-- **Terminal and simulator** need no setup. The simulator is an illustrative model and says so on the page.
-- **Case-study popups** use each project's existing numbers. To enrich one, add optional text fields to that project in `data/projects.json`: `"problem"` (what it solves), `"design"` (how it works) and `"limits"` (honest caveats). Empty fields are simply left out, so nothing is invented.
+Each project card can show a "Case study" section. To add one, give that project optional text fields in `data/projects.json`: `"problem"` (what it solves), `"design"` (how it works) and `"limits"` (honest caveats). Empty fields are simply left out, so nothing is invented.

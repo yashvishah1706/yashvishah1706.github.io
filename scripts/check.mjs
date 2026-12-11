@@ -6,7 +6,7 @@ const root = new URL("../", import.meta.url);
 const profile = JSON.parse(await readFile(new URL("data/profile.json", root), "utf8"));
 const projects = JSON.parse(await readFile(new URL("data/projects.json", root), "utf8"));
 const twin = JSON.parse(await readFile(new URL("data/twin.json", root), "utf8"));
-const html = await readFile(new URL("dist/index.html", root), "utf8");
+const html = await readFile(new URL("out/index.html", root), "utf8");
 const errors = [];
 
 for (const k of ["name", "githubUser", "siteUrl", "headline", "pitch"]) if (!profile[k]) errors.push(`profile.${k} is missing`);

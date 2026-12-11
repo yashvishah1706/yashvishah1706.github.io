@@ -1,0 +1,238 @@
+import BlurFade from "@/components/magicui/blur-fade";
+import BlurFadeText from "@/components/magicui/blur-fade-text";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import { Icons } from "@/components/icons";
+import SectionHeader from "@/components/section-header";
+import WorkSection from "@/components/section/work-section";
+import JourneySection from "@/components/section/journey-section";
+import ProjectsSection from "@/components/section/projects-section";
+import GithubSection from "@/components/section/github-section";
+import TwinButton from "@/components/twin-button";
+import { P, initials } from "@/lib/site";
+import { ACCENT, indexTone } from "@/lib/colors";
+import { ArrowUpRight, Award, FileText, GraduationCap, Trophy } from "lucide-react";
+
+const D = 0.04;
+
+export default function Page() {
+  return (
+    <main className="min-h-dvh flex flex-col gap-16 relative">
+      {/* Hero */}
+      <section id="hero">
+        <div className="flex flex-col-reverse md:flex-row gap-6 md:items-center justify-between">
+          <div className="flex flex-col gap-3">
+            <BlurFade delay={D}>
+              <div className="inline-flex items-center gap-2 rounded-full border bg-background/80 px-3 py-1 text-xs font-medium text-muted-foreground w-fit">
+                <span className="relative flex size-2">
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-60" />
+                  <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
+                </span>
+                {P.status}
+              </div>
+            </BlurFade>
+            <BlurFadeText
+              delay={D * 2}
+              className="text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl"
+              yOffset={8}
+              text={P.name.toUpperCase()}
+            />
+            <BlurFadeText delay={D * 3} className={`text-lg md:text-xl font-medium ${ACCENT.text}`} text={P.headline} />
+          </div>
+          <BlurFade delay={D}>
+            <Avatar className="size-24 md:size-32 border rounded-full shadow-lg ring-4 ring-muted">
+              {P.photo && <AvatarImage alt={P.name} src={`/${P.photo}`} />}
+              <AvatarFallback className="text-2xl md:text-3xl font-semibold tracking-tight bg-linear-to-br from-indigo-500 via-violet-500 to-sky-500 text-white">{initials(P.name)}</AvatarFallback>
+            </Avatar>
+          </BlurFade>
+        </div>
+        <BlurFade delay={D * 4}>
+          <p className="mt-6 text-pretty leading-relaxed text-muted-foreground">{P.pitch}</p>
+        </BlurFade>
+        <BlurFade delay={D * 5}>
+          <div className="mt-6 flex flex-wrap gap-2">
+            <TwinButton />
+            <a href={P.links.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-2 rounded-lg border px-4 text-sm font-medium hover:bg-muted transition-colors">
+              <Icons.linkedin className="size-4" /> LinkedIn
+            </a>
+            <a href={P.links.github} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-2 rounded-lg border px-4 text-sm font-medium hover:bg-muted transition-colors">
+              <Icons.github className="size-4" /> GitHub
+            </a>
+            {P.hasResume && (
+              <a href={`/${P.links.resume}`} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-2 rounded-lg border px-4 text-sm font-medium hover:bg-muted transition-colors">
+                <FileText className="size-4" /> Resume
+              </a>
+            )}
+          </div>
+        </BlurFade>
+      </section>
+
+      {/* Stats */}
+      <section id="stats" aria-label="Highlights">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          {P.stats.map((s, i) => (
+            <BlurFade key={s.label} delay={D * 6 + i * 0.05}>
+              <div className={`h-full rounded-xl border p-4 ${indexTone(i).soft}`}>
+                <div className={`text-2xl font-semibold tracking-tight tabular-nums ${indexTone(i).text}`}>{s.value}</div>
+                <div className="mt-1 text-xs leading-snug text-muted-foreground">{s.label}</div>
+              </div>
+            </BlurFade>
+          ))}
+        </div>
+      </section>
+
+      {/* Experience */}
+      <section id="work" className="flex flex-col gap-y-6">
+        <BlurFade delay={D * 7}>
+          <h2 className="text-xl font-bold">Work Experience</h2>
+        </BlurFade>
+        <BlurFade delay={D * 8}>
+          <WorkSection />
+        </BlurFade>
+      </section>
+
+      {/* Education */}
+      <section id="education" className="flex flex-col gap-y-6">
+        <BlurFade delay={D * 9}>
+          <h2 className="text-xl font-bold">Education</h2>
+        </BlurFade>
+        <div className="flex flex-col gap-6">
+          {P.education.map((e, i) => (
+            <BlurFade key={e.school} delay={D * 10 + i * 0.05}>
+              <div className="flex items-center gap-x-3 justify-between">
+                <div className="flex items-center gap-x-3 min-w-0">
+                  <div className={`size-10 flex-none grid place-items-center rounded-full border shadow ring-2 ${indexTone(i + 4).soft} ${indexTone(i + 4).ring}`}>
+                    <GraduationCap className={`size-5 ${indexTone(i + 4).text}`} />
+                  </div>
+                  <div className="min-w-0 flex flex-col gap-0.5">
+                    <div className="font-semibold leading-tight">{e.school}</div>
+                    <div className="text-sm text-muted-foreground">
+                      {e.degree} · {e.detail}
+                    </div>
+                  </div>
+                </div>
+                <div className="text-xs tabular-nums text-muted-foreground text-right flex-none">{e.dates}</div>
+              </div>
+            </BlurFade>
+          ))}
+        </div>
+      </section>
+
+      {/* Skills */}
+      <section id="skills" className="flex flex-col gap-y-5">
+        <BlurFade delay={D * 11}>
+          <h2 className="text-xl font-bold">Skills</h2>
+        </BlurFade>
+        <div className="flex flex-col gap-4">
+          {Object.entries(P.skills).map(([group, items], gi) => (
+            <BlurFade key={group} delay={D * 12 + gi * 0.04}>
+              <div className="flex flex-col sm:flex-row sm:items-start gap-2">
+                <div className="text-sm font-medium sm:w-44 flex-none pt-1 flex items-center gap-2">
+                  <span className={`size-2 rounded-full ${indexTone(gi).dot}`} />
+                  {group}
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {items.map((s) => (
+                    <span key={s} className={`border rounded-lg h-7 px-3 flex items-center text-sm ${indexTone(gi).soft}`}>
+                      {s}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </BlurFade>
+          ))}
+        </div>
+      </section>
+
+      {/* Projects */}
+      <section id="projects">
+        <BlurFade delay={D * 13}>
+          <ProjectsSection />
+        </BlurFade>
+      </section>
+
+      {/* Journey */}
+      <section id="journey">
+        <BlurFade delay={D * 14}>
+          <JourneySection />
+        </BlurFade>
+      </section>
+
+      {/* GitHub, auto-updated */}
+      <section id="github">
+        <BlurFade delay={D * 15}>
+          <GithubSection />
+        </BlurFade>
+      </section>
+
+      {/* Open source, recognition, certifications */}
+      <section id="recognition" className="flex flex-col gap-y-8">
+        <SectionHeader pill="Beyond the code" title="Open source and recognition" />
+        <div className="grid gap-3 sm:grid-cols-2">
+          {P.openSource.map((o) => (
+            <a key={o.name} href={o.url} target="_blank" rel="noopener noreferrer" className="group rounded-xl border p-5 hover:ring-2 hover:ring-muted transition-all">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 font-semibold">
+                  <Icons.github className={`size-4 ${ACCENT.text}`} /> {o.name}
+                </div>
+                <ArrowUpRight className="size-4 text-muted-foreground group-hover:text-foreground transition-colors" />
+              </div>
+              <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{o.text}</p>
+              <Badge variant="outline" className="mt-3 text-[11px] text-emerald-700 dark:text-emerald-400 border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/10">Open source</Badge>
+            </a>
+          ))}
+          {P.achievements.map((a) => (
+            <div key={a.title} className="rounded-xl border p-5">
+              <div className="flex items-center gap-2 font-semibold">
+                <Trophy className="size-4 text-amber-500" /> {a.title}
+              </div>
+              <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{a.text}</p>
+            </div>
+          ))}
+        </div>
+        <div className="flex flex-col gap-3">
+          <h3 className="text-sm font-medium flex items-center gap-2">
+            <Award className="size-4 text-amber-500" /> Certifications
+          </h3>
+          <div className="flex flex-wrap gap-2">
+            {P.certifications.map((c) => (
+              <a key={c.name} href={c.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-lg border h-8 px-3 text-sm hover:bg-muted transition-colors">
+                {c.name}
+                <ArrowUpRight className="size-3.5 text-muted-foreground" />
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact">
+        <div className="border rounded-xl p-10 relative bg-linear-to-b from-indigo-50/80 to-transparent dark:from-indigo-500/10">
+          <div className={`absolute -top-4 z-10 rounded-xl px-4 py-1 left-1/2 -translate-x-1/2 ${ACCENT.pill}`}>
+            <span className="text-sm font-medium">Contact</span>
+          </div>
+          <div className="relative flex flex-col items-center gap-4 text-center">
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">Let&apos;s talk</h2>
+            <p className="mx-auto max-w-lg text-muted-foreground text-balance">
+              I&apos;m {P.status.charAt(0).toLowerCase() + P.status.slice(1)}. The quickest way to reach me is a message on LinkedIn, or ask my digital twin anything first.
+            </p>
+            <div className="flex flex-wrap justify-center gap-2">
+              <a href={P.links.linkedin} target="_blank" rel="noopener noreferrer" className={`inline-flex h-10 items-center gap-2 rounded-lg px-5 text-sm font-medium transition-colors ${ACCENT.solid}`}>
+                <Icons.linkedin className="size-4" /> Message me on LinkedIn
+              </a>
+              {P.email && (
+                <a href={`mailto:${P.email}`} className="inline-flex h-10 items-center gap-2 rounded-lg border px-5 text-sm font-medium hover:bg-muted transition-colors">
+                  <Icons.email className="size-4" /> Email
+                </a>
+              )}
+              <TwinButton size="lg" />
+            </div>
+          </div>
+        </div>
+        <p className="mt-8 text-center text-xs text-muted-foreground">
+          This site rebuilds itself every day from my GitHub. Every number on it comes from a run I measured.
+        </p>
+      </section>
+    </main>
+  );
+}

@@ -56,7 +56,7 @@
     "highlights": [
       { "metric": "92%", "text": "agreement with human reviewers across 720 evaluation runs and 8 metrics per run" },
       { "metric": "60", "text": "safety test cases covering prompt injection, unsafe tool use, hallucination and policy" },
-      { "metric": "93/93", "text": "simulated incidents caught by burn-rate alerts with 0 false pages over 10 months" }
+      { "metric": "93/93", "text": "planted test incidents caught by burn-rate alerts with 0 false pages over 10 months" }
     ]
   },
   {
